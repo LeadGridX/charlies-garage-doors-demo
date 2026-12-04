@@ -14,7 +14,7 @@ export default function Footer() {
           <p className="mt-3 text-slate-300">Serving Demo City Area</p>
           <p className="mt-1 text-slate-300">Phone: <a className="font-bold text-amber" href="tel:+15551234567">(555) 123-4567</a> <span className="text-xs text-slate-400">(demo placeholder)</span></p>
           <p className="mt-1 text-slate-300">Hours: Mon–Sat 7am–7pm · Emergency calls 24/7 <span className="text-xs text-slate-400">(demo)</span></p>
-          <p className="mt-6 text-xs text-slate-400">Demo Garage Co. is a fictional business used for a portfolio build. No real services are offered.</p>
+          <p className="mt-6 text-xs text-slate-400">Charlies Garage Doors is a fictional business used for a portfolio build. No real services are offered.</p>
         </div>
 
         <form
@@ -39,7 +39,7 @@ export default function Footer() {
           </p>
         </form>
       </div>
-      <p className="border-t border-white/10 py-4 text-center text-xs text-slate-500">© Demo Garage Co. — demo build, placeholder content.</p>
+      <p className="border-t border-white/10 py-4 text-center text-xs text-slate-500">© Charlies Garage Doors — demo build, placeholder content.</p>
     </footer>
   );
 }

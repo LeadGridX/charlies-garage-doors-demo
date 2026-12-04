@@ -6,8 +6,8 @@ export default function Header() {
         DEMO BUILD — all contact details, prices and reviews are placeholders
       </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <a href="#top" className="text-lg font-extrabold tracking-tight text-white" aria-label="Demo Garage Co. — back to top">
-          Demo <span className="text-amber">Garage</span> Co.
+        <a href="#top" className="text-lg font-extrabold tracking-tight text-white" aria-label="Charlies Garage Doors — back to top">
+          Charlies <span className="text-amber">Garage</span> Doors
         </a>
         <nav aria-label="Primary" className="hidden gap-6 text-sm text-slate-300 md:flex">
           <a className="hover:text-amber" href="#emergency">Emergencies</a>

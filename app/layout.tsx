@@ -7,9 +7,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 /** SEO metadata. This is a DEMO, so search engines are told to stay away. */
 export const metadata: Metadata = {
-  title: "Demo Garage Co. | Same-Day Garage Door Repair & Installation (Demo)",
+  title: "Charlies Garage Doors | Same-Day Garage Door Repair & Installation (Demo)",
   description:
-    "Demo build: a portfolio website for the fictional Demo Garage Co. (Charlies Garage Doors). All contact details, prices and reviews are placeholders.",
+    "Demo build: a portfolio website for the fictional Charlies Garage Doors. All contact details, prices and reviews are placeholders.",
   robots: { index: false, follow: false },
 };
 

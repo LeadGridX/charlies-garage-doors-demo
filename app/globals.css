@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Demo Garage Co. — design tokens (steel + safety amber on charcoal) */
+/* Charlies Garage Doors — design tokens (steel + safety amber on charcoal) */
 @theme {
   --color-ink: #0b1118;
   --color-steel: #151e29;
@@ -13,24 +13,8 @@
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { background: var(--color-ink); color: #e6edf5; }
 
-/*
- * Signature hero animation: "Door Rolls Up".
- * A full-viewport door graphic is clipped away from the bottom up, so the
- * door appears to roll up and finish at the top edge. clip-path is the one
- * explicit exception to the transform/opacity-only rule — the brief requires it.
- * The overlay is pointer-events:none for its whole life, so it never blocks input.
- */
-@keyframes door-roll-up {
-  from { clip-path: inset(0 0 0 0); }
-  to   { clip-path: inset(0 0 100% 0); }
-}
-.door-intro {
-  animation: door-roll-up 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
-  pointer-events: none;
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .door-intro { display: none; }
 }
 
 /* Visible keyboard focus everywhere */
