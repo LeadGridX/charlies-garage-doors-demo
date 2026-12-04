@@ -47,7 +47,7 @@ function CardBody({ card }: { card: Card }) {
       <p className="text-xs font-black uppercase tracking-widest text-brand">{card.badge}</p>
       <h3 className="mt-1 text-2xl font-black text-royal sm:text-3xl">{card.title}</h3>
       <p className="mt-2 text-navy/80">{card.text}</p>
-      <p className="mt-3 text-sm font-bold text-navy">{BIZ.serviceCall}. Call for a free quote.</p>
+      <p className="mt-3 text-sm font-bold text-navy">{BIZ.quoteHeadline}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {BIZ.phones.map((p, i) => (
           <a

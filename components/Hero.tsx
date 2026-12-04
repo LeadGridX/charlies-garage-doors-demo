@@ -75,7 +75,7 @@ export default function Hero() {
   const copy = (
     <div className="mx-auto max-w-3xl text-center">
       <p className="mb-3 inline-block rounded-full bg-brand px-4 py-1 text-xs font-bold uppercase tracking-widest text-white shadow">
-        {BIZ.serviceCall}
+        {BIZ.quoteBadge}
       </p>
       <h1 id="hero-title" className="text-4xl font-black leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
         {BIZ.slogan}

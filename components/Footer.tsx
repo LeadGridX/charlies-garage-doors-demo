@@ -24,7 +24,7 @@ export default function Footer() {
             <li>Hours: {BIZ.hours}</li>
             <li>Web: <a className="font-bold text-sky hover:underline" href={BIZ.websiteUrl}>{BIZ.website}</a></li>
           </ul>
-          <p className="mt-5 inline-block rounded-full bg-brand px-4 py-1.5 text-sm font-bold uppercase tracking-wide">{BIZ.serviceCall}</p>
+          <p className="mt-5 inline-block rounded-full bg-brand px-4 py-1.5 text-sm font-bold uppercase tracking-wide">{BIZ.quoteBadge}</p>
         </div>
 
         <form

@@ -4,7 +4,7 @@ import Story from "@/components/Story";
 import { TrustBar, Services, Pricing, Reviews, ServiceArea } from "@/components/Sections";
 import Footer from "@/components/Footer";
 
-/** Single page: 3D door opening → walk-through service story → services, price, reviews, area, contact. */
+/** Single page: 3D door opening → walk-through service story → services, free quote, reviews, area, contact. */
 export default function Page() {
   return (
     <>

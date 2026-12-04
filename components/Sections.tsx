@@ -55,21 +55,17 @@ export function Services() {
   );
 }
 
-/* ---------- Pricing: only the real $48 service-call price ---------- */
+/* ---------- Free quote band (Charlie's own wording, from his About Us page) ---------- */
 export function Pricing() {
   return (
-    <section id="pricing" className="bg-gradient-to-br from-royal to-sky py-16 text-white" aria-labelledby="pricing-title">
+    <section id="quote" className="bg-gradient-to-br from-royal to-sky py-16 text-white" aria-labelledby="quote-title">
       <Reveal className="mx-auto max-w-4xl px-4 text-center">
-        <h2 id="pricing-title" className="text-3xl font-black sm:text-5xl">Service calls starting at only $48</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">
-          Everything else? Call for a free quote. You&apos;ll get clear, honest information, and Charlie will gladly try to match any written estimate.
-        </p>
+        <h2 id="quote-title" className="text-3xl font-black sm:text-5xl">{BIZ.quoteHeadline}</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">{BIZ.quoteText}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {BIZ.phones.map((p) => (
-            <a key={p.tel} href={p.tel} className="rounded-full bg-brand px-6 py-3 font-bold text-white transition-transform duration-200 hover:-translate-y-1 hover:bg-brand-deep hover:shadow-xl">
-              Call {p.label}
-            </a>
-          ))}
+          <a href="tel:8503750794" className="rounded-full bg-brand px-6 py-3 font-bold text-white transition-transform duration-200 hover:-translate-y-1 hover:bg-brand-deep hover:shadow-xl">
+            Call (850) 375-0794
+          </a>
         </div>
       </Reveal>
     </section>

@@ -5,7 +5,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-panel-shade/60 bg-white/95 backdrop-blur">
       <div className="bg-brand px-4 py-1 text-center text-xs font-bold uppercase tracking-wide text-white">
-        {BIZ.serviceCall} ·{" "}
+        {BIZ.quoteBadge} ·{" "}
         {BIZ.phones.map((p, i) => (
           <a key={p.tel} href={p.tel} className="underline-offset-2 hover:underline">
             {p.label}{i === 0 ? " · " : ""}

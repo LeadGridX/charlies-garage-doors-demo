@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "Charlie's Garage Doors | Garage Door Repair & Installation in Pensacola, FL",
   description:
-    "Garage door repair, springs, openers and new residential & commercial doors across Pensacola, the Emerald Coast and Baldwin County, AL. Service calls starting at only $48.",
+    "Garage door repair, springs, openers and new residential & commercial doors across Pensacola, the Emerald Coast and Baldwin County, AL. Contact us for your free quote.",
   robots: { index: false, follow: false },
 };
 

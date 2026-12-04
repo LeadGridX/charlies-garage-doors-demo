@@ -12,7 +12,10 @@ export const BIZ = {
   ],
   website: "www.CharliesGarageDoors.com",
   websiteUrl: "https://charliesgaragedoors.com",
-  serviceCall: "Service calls starting at only $48",
+  quoteBadge: "Free, no-obligation upfront quote",
+  quoteHeadline: "Contact us for your free quote.",
+  quoteText:
+    "Please feel free to call us at (850) 375-0794 personally with any questions and we will be more than happy to provide you with a no obligation, upfront quote.",
   address: "8182 Sedgfield Dr, Pensacola, FL 32507",
   hours: "Open 24 hours, 7 days a week",
   googleRating: { stars: "4.5", count: 58 },
