@@ -170,8 +170,7 @@ function StoryStage() {
         <motion.div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy to-transparent" style={{ opacity: dim }} aria-hidden="true" />
 
         <Caption p={p} a={0.0} b={0.1}>Step inside.</Caption>
-        <Caption p={p} a={0.12} b={0.22}>Now turn around…</Caption>
-        <Caption p={p} a={0.23} b={0.33}>…and close it up.</Caption>
+        <Caption p={p} a={0.12} b={0.38}>Don&apos;t Be Sorry, Call Charlie.</Caption>
 
         <Overlay p={p} a={0.38} b={0.5} card={CARDS.stuck} side="left" />
         <Overlay p={p} a={0.54} b={0.66} card={CARDS.spring} side="right" />
