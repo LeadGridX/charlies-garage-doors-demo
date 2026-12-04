@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
-/* Charlies Garage Doors — design tokens (steel + safety amber on charcoal) */
+/*
+ * Charlie's Garage Doors palette — sampled from the logo banner (public/img/charlies-logo.jpg).
+ * red   #c73c37  lettering  → primary / CTAs
+ * royal #1418a2  phone text → secondary / headings / links
+ * sky   #4695ed  sky        → accents / gradients
+ * panel #e6e6e7 / shade #bdbbbd  garage-door panels → surfaces
+ * navy  #0e1240  (deepened royal) → body text & dark stages
+ */
 @theme {
-  --color-ink: #0b1118;
-  --color-steel: #151e29;
-  --color-steel-light: #223041;
-  --color-amber: #ffb300;
-  --color-amber-deep: #e69500;
+  --color-brand: #c73c37;
+  --color-brand-deep: #a8302c;
+  --color-royal: #1418a2;
+  --color-royal-deep: #181c8c;
+  --color-sky: #4695ed;
+  --color-panel: #e6e6e7;
+  --color-panel-shade: #bdbbbd;
+  --color-navy: #0e1240;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { background: var(--color-ink); color: #e6edf5; }
+body { background: #ffffff; color: var(--color-navy); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
 
-/* Visible keyboard focus everywhere */
-:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }

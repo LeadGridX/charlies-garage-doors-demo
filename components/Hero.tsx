@@ -1,4 +1,5 @@
 "use client";
+import { BIZ } from "@/lib/business";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
@@ -54,7 +55,7 @@ function Panel({ i, progress }: { i: number; progress: MotionValue<number> }) {
       />
       {/* Seam highlight + shading that deepens as the panel tilts away (depth cue) */}
       <div className="absolute inset-x-0 bottom-0 h-px bg-black/30" />
-      <motion.div className="absolute inset-0 bg-gradient-to-b from-black to-slate-800" style={{ opacity: shade }} />
+      <motion.div className="absolute inset-0 bg-gradient-to-b from-black to-navy" style={{ opacity: shade }} />
     </motion.div>
   );
 }
@@ -73,22 +74,28 @@ export default function Hero() {
 
   const copy = (
     <div className="mx-auto max-w-3xl text-center">
-      <p className="mb-3 inline-block rounded-full border border-amber/50 bg-ink/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-amber">
-        Charlies Garage Doors · Demo City
+      <p className="mb-3 inline-block rounded-full bg-brand px-4 py-1 text-xs font-bold uppercase tracking-widest text-white shadow">
+        {BIZ.serviceCall}
       </p>
       <h1 id="hero-title" className="text-4xl font-black leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
-        Same-Day Garage Door Repair &amp; Installation.
+        {BIZ.slogan}
       </h1>
-      <p className="mt-4 text-lg text-slate-100 drop-shadow">Broken spring? Off-track door? We fix it fast.</p>
+      <p className="mt-4 text-lg text-white drop-shadow">
+        Garage door repair, springs, openers and new doors across Pensacola, the Emerald Coast and Baldwin County, AL.
+      </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="tel:+15551234567" className="rounded-full bg-amber px-6 py-3 font-bold text-ink transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber/30">
-          Call Now — (555) 123-4567
-        </a>
-        <a href="#contact" className="rounded-full border border-white/40 bg-ink/40 px-6 py-3 font-bold text-white transition-transform duration-200 hover:-translate-y-1 hover:border-amber hover:shadow-xl">
-          Book Online
-        </a>
+        {BIZ.phones.map((p, i) => (
+          <a
+            key={p.tel}
+            href={p.tel}
+            className={`rounded-full px-6 py-3 font-bold transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl ${
+              i === 0 ? "bg-brand text-white hover:bg-brand-deep hover:shadow-brand/30" : "bg-white text-royal hover:shadow-sky/40"
+            }`}
+          >
+            Call {p.label}
+          </a>
+        ))}
       </div>
-      <p className="mt-3 text-xs text-slate-300">(555) number is a demo placeholder.</p>
     </div>
   );
 
@@ -97,7 +104,7 @@ export default function Hero() {
     return (
       <section id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[90vh] items-center px-4 py-24">
         <div className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(/img/garage-after.webp)" }} aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-ink/65" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-navy/65" aria-hidden="true" />
         {copy}
       </section>
     );
@@ -105,7 +112,7 @@ export default function Hero() {
 
   return (
     <section id="top" ref={ref} aria-labelledby="hero-title" className="relative h-[240vh] md:h-[280vh]">
-      <div className="sticky top-0 h-screen overflow-hidden bg-ink">
+      <div className="sticky top-0 h-screen overflow-hidden bg-navy">
         {/* 16:9 stage: covers the viewport on desktop, centered wider-than-screen on phones */}
         <motion.div
           aria-hidden="true"
@@ -126,10 +133,10 @@ export default function Hero() {
         </motion.div>
 
         {/* Readability vignette */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" aria-hidden="true" />
 
         {/* Scroll hint (the door never opens on its own) */}
-        <motion.p style={{ opacity: hintOpacity }} className="absolute inset-x-0 bottom-10 mx-auto w-fit rounded-full bg-ink/70 px-4 py-2 text-center text-sm font-semibold uppercase tracking-widest text-white">
+        <motion.p style={{ opacity: hintOpacity }} className="absolute inset-x-0 bottom-10 mx-auto w-fit rounded-full bg-navy/70 px-4 py-2 text-center text-sm font-semibold uppercase tracking-widest text-white">
           Scroll to open the door ↓
         </motion.p>
 

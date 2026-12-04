@@ -1,24 +1,22 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import EmergencyStory from "@/components/EmergencyStory";
-import DoorTravel from "@/components/DoorTravel";
-import { TrustBar, Stats, Services, Pricing, Testimonials } from "@/components/Sections";
+import Story from "@/components/Story";
+import { TrustBar, Services, Pricing, Reviews, ServiceArea } from "@/components/Sections";
 import Footer from "@/components/Footer";
 
-/** Single-page demo site. Each section lives in its own component. */
+/** Single page: 3D door opening → walk-through service story → services, price, reviews, area, contact. */
 export default function Page() {
   return (
     <>
       <Header />
       <main>
         <Hero />
+        <Story />
         <TrustBar />
-        <EmergencyStory />
-        <DoorTravel />
-        <Stats />
         <Services />
         <Pricing />
-        <Testimonials />
+        <Reviews />
+        <ServiceArea />
       </main>
       <Footer />
     </>

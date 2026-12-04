@@ -5,11 +5,11 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-/** SEO metadata. This is a DEMO, so search engines are told to stay away. */
+/** SEO metadata. This is a pitch preview, so search engines are told to stay away (noindex). */
 export const metadata: Metadata = {
-  title: "Charlies Garage Doors | Same-Day Garage Door Repair & Installation (Demo)",
+  title: "Charlie's Garage Doors | Garage Door Repair & Installation in Pensacola, FL",
   description:
-    "Demo build: a portfolio website for the fictional Charlies Garage Doors. All contact details, prices and reviews are placeholders.",
+    "Garage door repair, springs, openers and new residential & commercial doors across Pensacola, the Emerald Coast and Baldwin County, AL. Service calls starting at only $48.",
   robots: { index: false, follow: false },
 };
 

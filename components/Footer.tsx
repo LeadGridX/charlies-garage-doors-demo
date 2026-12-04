@@ -1,45 +1,56 @@
 "use client";
-import { useState } from "react";
+import { BIZ, CALL } from "@/lib/business";
 
-/** Footer with a demo-only contact form: nothing is sent anywhere (no backend). */
+/**
+ * Contact footer. The site has no backend, so the request form does not send anything:
+ * submitting opens a phone call to Charlie instead (no fake "sent" message).
+ */
 export default function Footer() {
-  const [sent, setSent] = useState(false);
-  const field = "mt-1 w-full rounded-lg border border-white/20 bg-ink px-3 py-2 text-white placeholder:text-slate-500";
+  const field = "mt-1 w-full rounded-lg border border-panel-shade bg-white px-3 py-2 text-navy placeholder:text-navy/40";
 
   return (
-    <footer id="contact" className="border-t border-white/10 bg-steel" aria-labelledby="contact-title">
+    <footer id="contact" className="bg-navy text-white" aria-labelledby="contact-title">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2">
         <div>
-          <h2 id="contact-title" className="text-3xl font-black text-white">Book a visit</h2>
-          <p className="mt-3 text-slate-300">Serving Demo City Area</p>
-          <p className="mt-1 text-slate-300">Phone: <a className="font-bold text-amber" href="tel:+15551234567">(555) 123-4567</a> <span className="text-xs text-slate-400">(demo placeholder)</span></p>
-          <p className="mt-1 text-slate-300">Hours: Mon–Sat 7am–7pm · Emergency calls 24/7 <span className="text-xs text-slate-400">(demo)</span></p>
-          <p className="mt-6 text-xs text-slate-400">Charlies Garage Doors is a fictional business used for a portfolio build. No real services are offered.</p>
+          <h2 id="contact-title" className="text-3xl font-black">
+            <span className="text-brand">Charlie&apos;s</span> Garage Doors
+          </h2>
+          <p className="mt-2 text-lg font-bold text-sky">{BIZ.slogan}</p>
+          <ul className="mt-5 space-y-2 text-white/90">
+            {BIZ.phones.map((p) => (
+              <li key={p.tel}>Phone: <a className="font-bold text-white underline-offset-4 hover:underline" href={p.tel}>{p.label}</a></li>
+            ))}
+            <li>Address: {BIZ.address}</li>
+            <li>Hours: {BIZ.hours}</li>
+            <li>Web: <a className="font-bold text-sky hover:underline" href={BIZ.websiteUrl}>{BIZ.website}</a></li>
+          </ul>
+          <p className="mt-5 inline-block rounded-full bg-brand px-4 py-1.5 text-sm font-bold uppercase tracking-wide">{BIZ.serviceCall}</p>
         </div>
 
         <form
-          className="space-y-4"
-          aria-label="Contact form (demo only)"
-          onSubmit={(e) => { e.preventDefault(); setSent(true); e.currentTarget.reset(); }}
+          className="rounded-2xl bg-white p-6 text-navy"
+          aria-label="Request a free estimate by phone"
+          onSubmit={(e) => { e.preventDefault(); window.location.href = CALL.tel; }}
         >
-          <label className="block text-sm font-semibold text-slate-200">Name
-            <input name="name" required autoComplete="name" className={field} placeholder="Demo Name" />
-          </label>
-          <label className="block text-sm font-semibold text-slate-200">Phone
-            <input name="phone" type="tel" required autoComplete="tel" className={field} placeholder="(555) 000-0000" />
-          </label>
-          <label className="block text-sm font-semibold text-slate-200">Message
-            <textarea name="message" rows={4} required className={field} placeholder="Tell us what's wrong with the door…" />
-          </label>
-          <button type="submit" className="rounded-full bg-amber px-6 py-3 font-bold text-ink transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber/30">
-            Send (demo)
-          </button>
-          <p role="status" aria-live="polite" className="text-sm text-amber">
-            {sent ? "Demo only — nothing was sent. This form has no backend." : ""}
-          </p>
+          <h3 className="text-xl font-black text-royal">Get a free estimate</h3>
+          <p className="mb-4 text-sm text-navy/70">Jot down your details, then tap the button to call Charlie directly.</p>
+          <div className="space-y-4">
+            <label className="block text-sm font-semibold">Name
+              <input name="name" autoComplete="name" className={field} />
+            </label>
+            <label className="block text-sm font-semibold">Phone
+              <input name="phone" type="tel" autoComplete="tel" className={field} />
+            </label>
+            <label className="block text-sm font-semibold">What&apos;s wrong with the door?
+              <textarea name="message" rows={3} className={field} />
+            </label>
+            <button type="submit" className="w-full rounded-full bg-brand px-6 py-3 font-bold text-white transition-transform duration-200 hover:-translate-y-1 hover:bg-brand-deep hover:shadow-xl">
+              Call Charlie: {CALL.label}
+            </button>
+          </div>
         </form>
       </div>
-      <p className="border-t border-white/10 py-4 text-center text-xs text-slate-500">© Charlies Garage Doors — demo build, placeholder content.</p>
+      <p className="border-t border-white/10 py-4 text-center text-xs text-white/60">© {BIZ.name} · {BIZ.address}</p>
     </footer>
   );
 }

@@ -1,6 +1,8 @@
-# Charlies Garage Doors — DEMO BUILD
+# Charlie's Garage Doors: website pitch preview
 
-**This is a demo / portfolio build.** The business is fictional. All phone numbers, prices, hours, statistics and testimonials are **placeholders**. The contact form has **no backend** and sends nothing. The site is `noindex` (meta robots, `X-Robots-Tag` in `vercel.json`, `robots.txt`).
+A pitch preview built by LeadGridX for Charlie's Garage Doors (Pensacola, FL). It is deployed as **noindex** (meta robots, `X-Robots-Tag` in `vercel.json`, `robots.txt`) until the owner approves it.
+
+Business info comes from the owner's logo banner, charliesgaragedoors.com and the business's Google listing. See `lib/business.ts`. The contact form has no backend; submitting it starts a phone call.
 
 ## Stack
 Next.js (App Router) · React · Tailwind CSS v4 · framer-motion
@@ -14,14 +16,14 @@ npm run build
 
 ## Structure
 ```
-app/            layout.tsx (metadata), page.tsx, globals.css (door roll-up keyframes)
-components/     Header, Hero, EmergencyStory (pinned scroll story), DoorTravel (scroll-tied door),
-                Sections (TrustBar, Stats, Services, Pricing, Testimonials), Counter, Footer, Reveal, Art (SVGs)
-public/robots.txt
-vercel.json     noindex header
+app/            layout.tsx (metadata), page.tsx, globals.css (logo palette)
+components/     Header, Hero (3D scroll door), Story (3D walk-through service scenes),
+                Sections (TrustBar, Services, Pricing, Reviews, ServiceArea), Footer, Reveal, Providers
+lib/business.ts real phones, address, hours, service area, Google rating
+public/img/     AI-generated scene photos (WebP) + charlies-logo.jpg
 ```
 
-## Motion notes
-- Hero: scroll-controlled 3D garage door (`components/Hero.tsx`). AI-generated before/after photos in `public/img/` (garage-before.webp = closed door, sliced into 4 panels that lift and hinge back with rotateX + perspective; garage-after.webp = open garage behind). Camera push-in via scale; headline fades in when open. Reduced motion shows a static hero.
-- Door travel: `useScroll` (scoped to its section) + `useTransform` drive door lift and spring rotation.
-- Everything else animates `transform`/`opacity`. `prefers-reduced-motion` disables the roll-up/pinned effects; mobile stacks content.
+## Scroll experience
+- **Hero:** the closed-door photo is cut into 4 panels that lift and hinge back (rotateX + perspective) over the open-garage photo as you scroll. Then the camera pushes in.
+- **Story:** in a 1000vh sticky stage, you walk in, turn 180° (rotateY between the looking-in and looking-out photos), and the door comes down and jams (Emergency #1). Then come the broken spring, the opener, a new door install and maintenance, each with a call card.
+- Everything is driven by `useScroll`/`useTransform`; nothing autoplays. On mobile and with reduced motion, the story becomes stacked image cards.
