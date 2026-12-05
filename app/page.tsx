@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
+      <main id="top">
         <Hero />
         <Story />
         <TrustBar />

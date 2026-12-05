@@ -60,24 +60,14 @@ function Panel({ i, progress }: { i: number; progress: MotionValue<number> }) {
   );
 }
 
-export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-
-  const scale = useTransform(scrollYProgress, [0.3, 0.95], [1, 1.45]); // camera push-in
-  // Function-form transforms keep these on the JS path (reliable with sticky targets)
-  const hintOpacity = useTransform(scrollYProgress, (v) => 1 - Math.min(v / 0.06, 1));
-  const copyOpacity = useTransform(scrollYProgress, (v) => Math.min(Math.max((v - 0.55) / 0.25, 0), 1));
-  const copyY = useTransform(scrollYProgress, [0.55, 0.8], [40, 0]);
-  const copyEvents = useTransform(scrollYProgress, (v) => (v > 0.6 ? "auto" : "none"));
-
-  const copy = (
+/** Hero headline, subline and call buttons (shared by the mobile hero and the desktop scroll stage). */
+export function HeroCopy({ titleId = "hero-title" }: { titleId?: string }) {
+  return (
     <div className="mx-auto max-w-3xl text-center">
       <p className="mb-3 inline-block rounded-full bg-brand px-4 py-1 text-xs font-bold uppercase tracking-widest text-white shadow">
         {BIZ.quoteBadge}
       </p>
-      <h1 id="hero-title" className="text-4xl font-black leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+      <h1 id={titleId} className="text-4xl font-black leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
         {BIZ.slogan}
       </h1>
       <p className="mt-4 text-lg text-white drop-shadow">
@@ -98,39 +88,63 @@ export default function Hero() {
       </div>
     </div>
   );
+}
+
+/**
+ * The 16:9 door stage: open-garage photo as the backdrop with the 4 sectional panels over the doorway.
+ * `progress` (0→1) drives the door; `scale` is the camera push-in. Used by the mobile hero below and by
+ * the desktop stage in Story.tsx, which keeps this same stage on screen and zooms straight through the door.
+ */
+export function DoorStage({ progress, scale }: { progress: MotionValue<number>; scale: MotionValue<number> }) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="absolute left-1/2 top-[42%] aspect-video w-[170vw] -translate-x-1/2 -translate-y-1/2 md:top-1/2 md:w-[max(100vw,177.78vh)]"
+      style={{ scale, transformOrigin: "50% 58%" }}
+    >
+      <div className="absolute inset-0 bg-cover" style={{ backgroundImage: "url(/img/garage-after.webp)" }} />
+      {/* Doorway with the sectional door */}
+      <div
+        className="absolute overflow-hidden"
+        style={{
+          left: `${DOOR.left * 100}%`, top: `${DOOR.top * 100}%`,
+          width: `${DOOR.width * 100}%`, height: `${DOOR.height * 100}%`,
+        }}
+      >
+        {Array.from({ length: PANELS }, (_, i) => <Panel key={i} i={i} progress={progress} />)}
+      </div>
+    </motion.div>
+  );
+}
+
+/** Phone / reduced-motion hero. On desktop the same door animation lives inside the story stage (Story.tsx). */
+export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+  const scale = useTransform(scrollYProgress, [0.3, 0.95], [1, 1.45]); // camera push-in
+  // Function-form transforms keep these on the JS path (reliable with sticky targets)
+  const hintOpacity = useTransform(scrollYProgress, (v) => 1 - Math.min(v / 0.06, 1));
+  const copyOpacity = useTransform(scrollYProgress, (v) => Math.min(Math.max((v - 0.55) / 0.25, 0), 1));
+  const copyY = useTransform(scrollYProgress, [0.55, 0.8], [40, 0]);
+  const copyEvents = useTransform(scrollYProgress, (v) => (v > 0.6 ? "auto" : "none"));
 
   /* Reduced motion: no scroll-scrubbing — show the open garage with a static hero. */
   if (reduce) {
     return (
-      <section id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[90vh] items-center px-4 py-24">
+      <section aria-labelledby="hero-title" className="relative isolate flex min-h-[90vh] items-center px-4 py-24">
         <div className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(/img/garage-after.webp)" }} aria-hidden="true" />
         <div className="absolute inset-0 -z-10 bg-navy/65" aria-hidden="true" />
-        {copy}
+        <HeroCopy />
       </section>
     );
   }
 
   return (
-    <section id="top" ref={ref} aria-labelledby="hero-title" className="relative h-[240vh] md:h-[280vh]">
+    <section ref={ref} aria-labelledby="hero-title" className="relative h-[240vh] md:hidden">
       <div className="sticky top-0 h-screen overflow-hidden bg-navy">
-        {/* 16:9 stage: covers the viewport on desktop, centered wider-than-screen on phones */}
-        <motion.div
-          aria-hidden="true"
-          className="absolute left-1/2 top-[42%] aspect-video w-[170vw] -translate-x-1/2 -translate-y-1/2 md:top-1/2 md:w-[max(100vw,177.78vh)]"
-          style={{ scale, transformOrigin: "50% 58%" }}
-        >
-          <div className="absolute inset-0 bg-cover" style={{ backgroundImage: "url(/img/garage-after.webp)" }} />
-          {/* Doorway with the sectional door */}
-          <div
-            className="absolute overflow-hidden"
-            style={{
-              left: `${DOOR.left * 100}%`, top: `${DOOR.top * 100}%`,
-              width: `${DOOR.width * 100}%`, height: `${DOOR.height * 100}%`,
-            }}
-          >
-            {Array.from({ length: PANELS }, (_, i) => <Panel key={i} i={i} progress={scrollYProgress} />)}
-          </div>
-        </motion.div>
+        <DoorStage progress={scrollYProgress} scale={scale} />
 
         {/* Readability vignette */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" aria-hidden="true" />
@@ -142,7 +156,7 @@ export default function Hero() {
 
         {/* Hero copy revealed once the door is open */}
         <motion.div style={{ opacity: copyOpacity, y: copyY, pointerEvents: copyEvents }} className="absolute inset-x-0 bottom-[8vh] px-4">
-          {copy}
+          <HeroCopy />
         </motion.div>
       </div>
     </section>

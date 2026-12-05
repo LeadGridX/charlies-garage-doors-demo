@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { BIZ } from "@/lib/business";
+import { DoorStage, HeroCopy } from "@/components/Hero";
 
 /* ---------- helpers ---------- */
 const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
@@ -68,7 +69,7 @@ function CardBody({ card }: { card: Card }) {
 /* ---------- desktop: one sticky 3D stage driven by scroll ---------- */
 
 /** A full-screen photo layer. */
-function Layer({ src, style }: { src: string; style: Record<string, MotionValue<number> | MotionValue<string> | string> }) {
+function Layer({ src, style }: { src: string; style: Record<string, MotionValue<number> | MotionValue<string> | string | number> }) {
   return (
     <motion.div
       className="absolute inset-0 bg-cover bg-center will-change-transform [backface-visibility:hidden]"
@@ -103,22 +104,44 @@ function Caption({ p, a, b, children }: { p: MotionValue<number>; a: number; b: 
   );
 }
 
+/* Desktop layout: ONE sticky stage for the whole experience. The first HERO_VH of scroll opens the 3D
+   door (the Hero.tsx door stage); the camera then keeps pushing straight through the doorway into the
+   inside-garage story, with no section seam, hand-off or second image in between. */
+const HERO_TRAVEL = 180; // vh of scrolling that opens the door (hero stage was 280vh tall, minus the 100vh viewport)
+const STORY_TRAVEL = 900; // vh of scrolling for the walk-through story (was a 1000vh section)
+const HS = HERO_TRAVEL / (HERO_TRAVEL + STORY_TRAVEL); // share of total progress used by the door opening
+
 function StoryStage() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress: g } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // heroP: 0→1 while the door opens. p: 0→1 across the walk-through story.
+  const heroP = useTransform(g, (v) => clamp(v / HS));
+  const p = useTransform(g, (v) => ramp(v, HS, 1));
 
-  /* Timeline (p = 0…1 across a 1000vh section):
-     0.00–0.10  walk into the garage (scale up the looking-in photo)
+  /* Timeline (p = 0…1 across the story, after the door is open):
+     0.00–0.10  step inside: keep pushing the same camera through the doorway
      0.10–0.22  turn around 180°: looking-in rotates away, looking-out rotates in (rotateY)
      0.22–0.38  door comes down… and jams crooked (crossfade + drop + shake) → Emergency #1
      0.50       push in to the snapped spring → Emergency #2
      0.66       swing over to the opener → Emergency #3
      0.82       step outside: new door → install; 0.92 back inside → maintenance */
 
-  // Scene 0: inside, looking in (the open-garage photo from the hero)
-  const s0Scale = useTransform(p, (v) => 1.45 + ramp(v, 0, 0.1) * 0.8);
+  // Camera: one continuous push-in. Door opens (hero), then straight on through the doorway (story).
+  const stageScale = useTransform(g, (v) => 1 + ramp(clamp(v / HS), 0.3, 1) * 0.45 + ramp(ramp(v, HS, 1), 0, 0.1) * 0.8);
+
+  // Hero overlays: scroll hint, vignette and headline copy fade away as we step inside
+  const hintOpacity = useTransform(heroP, (v) => 1 - Math.min(v / 0.06, 1));
+  const vignetteOpacity = useTransform(p, (v) => 1 - ramp(v, 0, 0.08));
+  const copyOpacity = useTransform(g, (v) => ramp(clamp(v / HS), 0.55, 0.8) * (1 - ramp(ramp(v, HS, 1), 0, 0.04)));
+  const copyY = useTransform(heroP, [0.55, 0.8], [40, 0]);
+  const copyEvents = useTransform(copyOpacity, (v) => (v > 0.5 ? "auto" : "none"));
+
+  // Scene 0: the open garage from the door stage turns away (same photo, same camera)
   const s0Rot = useTransform(p, (v) => ramp(v, 0.1, 0.16) * 90);
   const s0Op = useTransform(p, (v) => 1 - ramp(v, 0.145, 0.16));
+
+  // Backdrop under the turn-around so there is never a blank frame while the two photos are edge-on
+  const turnBackdrop = useTransform(p, (v) => 0.55 * ramp(v, 0.08, 0.12) * (1 - ramp(v, 0.2, 0.24)));
 
   // Scene 1: inside, looking out the open door
   const s1Rot = useTransform(p, (v) => -90 + ramp(v, 0.16, 0.22) * 90);
@@ -156,10 +179,24 @@ function StoryStage() {
   const dim = useTransform(p, (v) => (v > 0.36 ? 0.35 : ramp(v, 0.3, 0.36) * 0.35));
 
   return (
-    <section ref={ref} id="story" aria-label="Charlie's services, told as you walk through the garage" className="relative hidden h-[1000vh] md:block">
+    <section
+      ref={ref}
+      aria-labelledby="hero-title-desktop"
+      className="relative hidden md:block"
+      style={{ height: `${100 + HERO_TRAVEL + STORY_TRAVEL}vh` }}
+    >
+      {/* "Repairs" nav anchor: where the door is open and the walk-through begins */}
+      <span id="story" aria-hidden="true" className="absolute left-0 w-px" style={{ top: `${HERO_TRAVEL}vh` }} />
       <div className="sticky top-0 h-screen overflow-hidden bg-navy" style={{ perspective: 1100 }}>
         <div className="absolute inset-0 [transform-style:preserve-3d]" aria-hidden="true">
-          <Layer src="/img/garage-after.webp" style={{ scale: s0Scale, rotateY: s0Rot, opacity: s0Op, transformOrigin: "50% 58%" }} />
+          {/* Scene 0 = the 3D door stage from the hero, turning away at the flip */}
+          <motion.div
+            className="absolute inset-0 will-change-transform [backface-visibility:hidden]"
+            style={{ rotateY: s0Rot, opacity: s0Op, transformOrigin: "50% 58%" }}
+          >
+            <DoorStage progress={heroP} scale={stageScale} />
+          </motion.div>
+          <Layer src="/img/inside-out.webp" style={{ scale: 1.15, opacity: turnBackdrop }} />
           <Layer src="/img/inside-out.webp" style={{ scale: s1Scale, rotateY: s1Rot, opacity: s1Op }} />
           <Layer src="/img/door-stuck.webp" style={{ opacity: s2Op, y: s2Y, x: s2X, rotate: s2Rot, scale: s2Scale, transformOrigin: "50% 30%" }} />
           <Layer src="/img/spring-broken.webp" style={{ opacity: s3Op, scale: s3Scale, x: s3X }} />
@@ -169,8 +206,17 @@ function StoryStage() {
         </div>
         <motion.div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy to-transparent" style={{ opacity: dim }} aria-hidden="true" />
 
+        {/* Hero overlays that belong to the door-opening part, fading out as we step inside */}
+        <motion.div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" style={{ opacity: vignetteOpacity }} aria-hidden="true" />
+        <motion.p style={{ opacity: hintOpacity }} className="absolute inset-x-0 bottom-10 mx-auto w-fit rounded-full bg-navy/70 px-4 py-2 text-center text-sm font-semibold uppercase tracking-widest text-white">
+          Scroll to open the door ↓
+        </motion.p>
+        <motion.div style={{ opacity: copyOpacity, y: copyY, pointerEvents: copyEvents }} className="absolute inset-x-0 bottom-[8vh] px-4">
+          <HeroCopy titleId="hero-title-desktop" />
+        </motion.div>
+
         <Caption p={p} a={0.0} b={0.1}>Step inside.</Caption>
-        <Caption p={p} a={0.12} b={0.38}>Don&apos;t Be Sorry, Call Charlie.</Caption>
+        <Caption p={p} a={0.12} b={0.38}>Stuck Door? We Show Up.</Caption>
 
         <Overlay p={p} a={0.38} b={0.5} card={CARDS.stuck} side="left" />
         <Overlay p={p} a={0.54} b={0.66} card={CARDS.spring} side="right" />
